@@ -19,6 +19,15 @@ const ALLOWED_SITES = ['https://inkdeskpdf.vercel.app', 'https://inkdesk-iota.ve
 const MAX_NEW_PER_HOUR = 40;      // registrations accepted per hour before welcome emails pause
 const KEEP_QUOTA_FOR_OWNER = 10;  // emails always kept back for owner alerts
 
+// Sender: welcome emails go out "from" this address. It must be listed under
+// Gmail > Settings > Accounts > "Send mail as" in the Google account that runs this script.
+// If it isn't, the email still goes out from the account's own address (nothing breaks).
+const FROM_ADDRESS = 'dev@amrsamir.me';
+const FROM_NAME = 'Amr from Inkdesk';
+// Who gets a "new user" alert (any number of addresses).
+const NOTIFY = ['amrsamiredris@gmail.com', 'me.amrsamir@gmail.com'];
+const ASSETS = SITE_URL + '/email/';   // icons and product image used in the email
+
 function getSheet_() {
   const props = PropertiesService.getScriptProperties();
   const id = props.getProperty('SHEET_ID');
@@ -63,17 +72,90 @@ function hourCount_() {
   return n;
 }
 
+// The welcome email. Built with tables and inline styles so it looks the same in Gmail, Outlook and Apple Mail.
+const FEATURES = [
+  ['edit', 'Edit text', 'Fix a typo or change a date right on the page.'],
+  ['sign', 'Sign', 'Draw, type or upload your signature.'],
+  ['comment', 'Comment & highlight', 'Leave notes that open in any PDF app.'],
+  ['merge', 'Merge & split', 'Join files or pull out the pages you need.'],
+  ['compress', 'Compress', 'Shrink big files so they fit in an email.'],
+  ['office', 'Word to PDF', 'Word, Excel and PowerPoint, straight to PDF.'],
+  ['lock', 'Protect', 'Add or remove a password in one click.'],
+  ['redact', 'Redact', 'Remove private details for good.']
+];
 function welcomeHtml_(first) {
-  return '<div style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;max-width:520px;margin:0 auto;color:#1d1d1f;line-height:1.5">' +
-    '<h1 style="font-size:26px;letter-spacing:-.02em;margin:24px 0 8px">Welcome to Inkdesk, ' + esc_(first) + '.</h1>' +
-    '<p style="font-size:16px;color:#424245">Thank you for signing up. Inkdesk is a free PDF toolkit with open code anyone can study and build on. Everything runs inside your browser, so your files never leave your device.</p>' +
-    '<p style="margin:22px 0"><a href="' + SITE_URL + '" style="background:#0071e3;color:#fff;text-decoration:none;padding:11px 20px;border-radius:980px;font-weight:600;display:inline-block">Open Inkdesk</a></p>' +
-    '<p style="font-size:15px;color:#424245;margin:0 0 6px"><b>Things you can do</b></p>' +
-    '<ul style="font-size:15px;color:#424245;padding-left:20px;margin:0 0 18px">' +
-    '<li>Edit text, sign, comment and fill forms</li><li>Merge, split, compress, protect and unlock</li>' +
-    '<li>Convert Word, Excel and PowerPoint to PDF</li><li>Press <b>?</b> in the editor for keyboard shortcuts</li></ul>' +
-    '<p style="font-size:13px;color:#86868b;border-top:1px solid #e5e5ea;padding-top:14px">This is the only email you will get from Inkdesk. You received it because you registered at ' + SITE_URL.replace('https://', '') + '. ' +
-    'To have your name and email deleted, reply with the word DELETE. Privacy Policy: ' + SITE_URL + '/privacy.html</p></div>';
+  const F = 'font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;';
+  const cell = f => '<td class="col" width="50%" valign="top" style="padding:0 8px 22px">' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    '<td valign="top" width="44" style="padding-right:12px"><img src="' + ASSETS + f[0] + '.png" width="44" height="44" alt="" style="display:block;border:0"></td>' +
+    '<td valign="top" style="' + F + 'font-size:15px;line-height:1.4;color:#1d1d1f"><b>' + f[1] + '</b><br>' +
+    '<span style="font-size:14px;color:#6e6e73">' + f[2] + '</span></td></tr></table></td>';
+  let rows = '';
+  for (let i = 0; i < FEATURES.length; i += 2) rows += '<tr>' + cell(FEATURES[i]) + cell(FEATURES[i + 1]) + '</tr>';
+  const pill = t => '<td style="padding:0 4px"><span style="' + F + 'display:inline-block;font-size:13px;font-weight:600;color:#1d1d1f;background:#ffffff;border:1px solid #e5e5ea;border-radius:999px;padding:7px 12px;white-space:nowrap">' + t + '</span></td>';
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>Welcome to Inkdesk</title>' +
+    '<style>@media (max-width:520px){.col{display:block!important;width:100%!important;padding:0 0 18px!important}.card{padding:30px 20px 8px!important}h1{font-size:28px!important}}</style></head>' +
+    '<body style="margin:0;padding:0;background:#f5f5f7">' +
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0">Your free PDF desk is ready. Here is everything it can do.</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f7"><tr><td align="center" style="padding:28px 12px">' +
+    '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px">' +
+    // header
+    '<tr><td align="center" style="padding:6px 0 22px"><img src="' + ASSETS + 'logo.png" width="56" height="56" alt="Inkdesk" style="display:block;border:0"></td></tr>' +
+    // card
+    '<tr><td class="card" style="background:#ffffff;border-radius:22px;padding:40px 32px 14px">' +
+    '<h1 style="' + F + 'margin:0;font-size:32px;line-height:1.12;letter-spacing:-0.8px;color:#1d1d1f;text-align:center">Welcome, ' + esc_(first) + '.</h1>' +
+    '<p style="' + F + 'margin:14px auto 0;max-width:440px;font-size:17px;line-height:1.5;color:#424245;text-align:center">Inkdesk is your free PDF desk. It works right in your browser, so your files <b style="color:#1d1d1f">never leave your device</b>.</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:26px auto 30px"><tr><td style="border-radius:999px;background:#0071e3">' +
+    '<a href="' + SITE_URL + '" style="' + F + 'display:inline-block;padding:14px 30px;font-size:17px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:999px">Open Inkdesk</a></td></tr></table>' +
+    '<img src="' + ASSETS + 'product.png" width="536" alt="A contract open in Inkdesk with a signature, a comment and an Approved stamp" style="display:block;width:100%;max-width:536px;height:auto;border:0;margin:0 auto">' +
+    '<h2 style="' + F + 'margin:36px 0 22px;font-size:22px;letter-spacing:-0.4px;color:#1d1d1f;text-align:center">What you can do</h2>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rows + '</table>' +
+    '</td></tr>' +
+    // promise strip
+    '<tr><td align="center" style="padding:22px 0 6px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    pill('Free forever') + pill('No upload') + pill('No watermark') + '</tr></table></td></tr>' +
+    // tip card
+    '<tr><td style="padding:14px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#ffffff;border-radius:18px;padding:20px 24px;' + F + 'font-size:15px;line-height:1.5;color:#424245">' +
+    '<b style="color:#1d1d1f">Two quick tips</b><br>Drop a PDF anywhere on the page to open it. In the editor, press <b style="color:#1d1d1f">?</b> to see every keyboard shortcut.</td></tr></table></td></tr>' +
+    // signature + footer
+    '<tr><td style="padding:26px 8px 0;' + F + 'font-size:15px;line-height:1.5;color:#424245">I built Inkdesk because I work with PDFs all day. If you have an idea for it, just reply. I read every email.<br><br>' +
+    '<b style="color:#1d1d1f">Amr Samir Edris</b><br><a href="https://github.com/Amrsamiredris/inkdesk" style="color:#0071e3;text-decoration:none">Inkdesk on GitHub</a></td></tr>' +
+    '<tr><td style="padding:28px 8px 10px;' + F + 'font-size:12px;line-height:1.5;color:#86868b">This is the only email you will get from Inkdesk. You received it because you registered at ' + SITE_URL.replace('https://', '') + '. ' +
+    'To have your name and email deleted, reply with the word DELETE. <a href="' + SITE_URL + '/privacy.html" style="color:#86868b">Privacy Policy</a></td></tr>' +
+    '</table></td></tr></table></body></html>';
+}
+
+function welcomeText_(first) {
+  return 'Welcome, ' + first + '.\n\nInkdesk is your free PDF desk. It works right in your browser, so your files never leave your device.\n\n' +
+    'Open Inkdesk: ' + SITE_URL + '\n\nWhat you can do:\n' + FEATURES.map(f => '- ' + f[1] + ': ' + f[2]).join('\n') +
+    '\n\nIf you have an idea for Inkdesk, just reply.\nAmr Samir Edris\n\n' +
+    'This is the only email you will get from Inkdesk. Reply DELETE to have your details removed. Privacy: ' + SITE_URL + '/privacy.html';
+}
+
+// Uses the professional address if this Google account is allowed to send as it.
+function fromOptions_() {
+  let ok = false;
+  try { ok = GmailApp.getAliases().map(a => a.toLowerCase()).indexOf(FROM_ADDRESS) >= 0; } catch (e) {}
+  return ok ? { from: FROM_ADDRESS, replyTo: FROM_ADDRESS, name: FROM_NAME } : { name: FROM_NAME };
+}
+
+function alertHtml_(name, email, welcome, d, sheetUrl, total) {
+  const F = 'font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;';
+  const row = (k, v) => '<tr><td style="' + F + 'padding:6px 0;font-size:13px;color:#86868b;width:110px">' + k + '</td><td style="' + F + 'padding:6px 0;font-size:14px;color:#1d1d1f">' + esc_(v) + '</td></tr>';
+  return '<div style="background:#f5f5f7;padding:20px"><div style="max-width:480px;margin:0 auto;background:#fff;border-radius:16px;padding:22px 24px">' +
+    '<div style="' + F + 'font-size:13px;color:#0071e3;font-weight:600">New Inkdesk user · #' + total + '</div>' +
+    '<div style="' + F + 'font-size:22px;font-weight:700;color:#1d1d1f;margin:6px 0 12px">' + esc_(name || email) + '</div>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">' + row('Email', email) + row('Welcome email', welcome) +
+    row('Device', clean_(d.ua, 120)) + row('Came from', clean_(d.ref, 120) || 'direct link') + row('Site', clean_(d.site, 80)) + '</table>' +
+    '<a href="' + sheetUrl + '" style="' + F + 'display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:#0071e3;text-decoration:none">Open the sign-up sheet →</a></div></div>';
+}
+
+/** Run from the editor to email yourself a preview of the welcome email. */
+function sendTestWelcome() {
+  const to = Session.getEffectiveUser().getEmail();
+  GmailApp.sendEmail(to, 'Welcome to Inkdesk (preview)', welcomeText_('Amr'), Object.assign({ htmlBody: welcomeHtml_('Amr') }, fromOptions_()));
+  Logger.log('Preview sent to ' + to + ' from ' + (fromOptions_().from || to));
 }
 
 function doPost(e) {
@@ -100,20 +182,23 @@ function doPost(e) {
       if (!tooFast && !flood && d.kind === 'signup') {
         if (MailApp.getRemainingDailyQuota() > KEEP_QUOTA_FOR_OWNER) {
           try {
-            MailApp.sendEmail({ to: email, subject: 'Welcome to Inkdesk', name: 'Inkdesk',
-              htmlBody: welcomeHtml_(name.split(' ')[0] || 'there'),
-              body: 'Welcome to Inkdesk. Open it at ' + SITE_URL + '\nThis is the only email you will get. Reply DELETE to have your details removed.' });
-            welcome = 'sent ' + Utilities.formatDate(now, 'Asia/Dubai', 'yyyy-MM-dd HH:mm');
+            const first = name.split(' ')[0] || 'there';
+            const opts = fromOptions_();
+            GmailApp.sendEmail(email, 'Welcome to Inkdesk, ' + first, welcomeText_(first), Object.assign({ htmlBody: welcomeHtml_(first) }, opts));
+            welcome = 'sent ' + Utilities.formatDate(now, 'Asia/Dubai', 'yyyy-MM-dd HH:mm') + (opts.from ? ' from ' + opts.from : '');
           } catch (err) { welcome = 'not sent: ' + String(err).slice(0, 80); }
         } else welcome = 'not sent: daily email limit';
       }
       row[9] = welcome;
       sh.appendRow(row);
-      const owner = Session.getEffectiveUser().getEmail();
-      if (owner && !tooFast && MailApp.getRemainingDailyQuota() > 0) {
-        MailApp.sendEmail({ to: owner, subject: 'New Inkdesk user: ' + (name || email),
-          body: (name || 'Someone') + ' (' + email + ') registered on Inkdesk.\nWelcome email: ' + welcome +
-                '\nDevice: ' + clean_(d.ua, 120) + '\nCame from: ' + (clean_(d.ref, 120) || 'direct link') + '\n\nAll users: ' + sh.getParent().getUrl() });
+      if (!tooFast && MailApp.getRemainingDailyQuota() > 0) {
+        try {
+          const url = sh.getParent().getUrl();
+          MailApp.sendEmail({ to: NOTIFY.join(','), subject: 'New Inkdesk user: ' + (name || email), name: 'Inkdesk alerts',
+            htmlBody: alertHtml_(name, email, welcome, d, url, sh.getLastRow() - 1),
+            body: (name || 'Someone') + ' (' + email + ') registered on Inkdesk.\nWelcome email: ' + welcome +
+                  '\nDevice: ' + clean_(d.ua, 120) + '\nCame from: ' + (clean_(d.ref, 120) || 'direct link') + '\n\nAll users: ' + url });
+        } catch (err) {}
       }
       return out_({ ok: true, isNew: true, welcome: welcome.indexOf('sent ') === 0 });
     }
