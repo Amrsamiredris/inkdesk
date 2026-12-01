@@ -66,7 +66,7 @@ function hourCount_() {
 function welcomeHtml_(first) {
   return '<div style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;max-width:520px;margin:0 auto;color:#1d1d1f;line-height:1.5">' +
     '<h1 style="font-size:26px;letter-spacing:-.02em;margin:24px 0 8px">Welcome to Inkdesk, ' + esc_(first) + '.</h1>' +
-    '<p style="font-size:16px;color:#424245">Thank you for signing up. Inkdesk is a free, open-source PDF toolkit. Everything runs inside your browser, so your files never leave your device.</p>' +
+    '<p style="font-size:16px;color:#424245">Thank you for signing up. Inkdesk is a free PDF toolkit with open code anyone can study and build on. Everything runs inside your browser, so your files never leave your device.</p>' +
     '<p style="margin:22px 0"><a href="' + SITE_URL + '" style="background:#0071e3;color:#fff;text-decoration:none;padding:11px 20px;border-radius:980px;font-weight:600;display:inline-block">Open Inkdesk</a></p>' +
     '<p style="font-size:15px;color:#424245;margin:0 0 6px"><b>Things you can do</b></p>' +
     '<ul style="font-size:15px;color:#424245;padding-left:20px;margin:0 0 18px">' +
