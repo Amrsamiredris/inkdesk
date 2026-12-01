@@ -134,6 +134,7 @@ cfg = {
         {"source": "/((?!vendor/lo/).*)", "headers": headers},
         {"source": "/vendor/lo/(.*)", "headers": lo_headers},
         {"source": "/vendor/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
+        {"source": "/(email/.*|favicon\\.svg|favicon\\.ico|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png)", "headers": [{"key": "Cross-Origin-Resource-Policy", "value": "cross-origin"}, {"key": "Cache-Control", "value": "public, max-age=86400"}]},
     ],
 }
 (ROOT / 'vercel.json').write_text(json.dumps(cfg, indent=2) + '\n')
