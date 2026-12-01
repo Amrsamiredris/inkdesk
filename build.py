@@ -14,7 +14,7 @@ SRC = pathlib.Path(sys.argv[1])
 NM = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None
 # Registrations (Google Apps Script web app). Forks: set your own URL and sites, or leave TRACK_URL empty to turn the sign-up screen off.
 SITES = ["https://inkdeskpdf.vercel.app", "https://inkdesk-iota.vercel.app", "https://amrsamiredris.github.io"]
-TRACK_URL = "https://script.google.com/macros/s/AKfycbx8fWvtcVMmNUUbSDuC4tkJj6-bCeEsOdjByRtMTRT_pj53zoM7oP44UlIgcg8pu18-ew/exec"
+TRACK_URL = "https://script.google.com/macros/s/AKfycbx-65t7CkaAaI6mvolchWqYIo2c5b47oJcVE0k7WzcJSPSINsgmsjRVuFIpKVU4fTs/exec"
 
 app = SRC.read_text()
 

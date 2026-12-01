@@ -6,7 +6,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-5drQpYRyFWPVBReZCTIZ4Er7MdluBF0L4C8xmrY72qc=' 'sha256-A5j5oiGAdMAu7nBcW0wWndk4tFCLbbDACi7n/HFdUJk='; worker-src 'self' blob:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://amrsamiredris.github.io; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-7osGVYlwgVYRyKJbDGfA7lcqTpv2p/VjTj9OReopiI0=' 'sha256-A5j5oiGAdMAu7nBcW0wWndk4tFCLbbDACi7n/HFdUJk='; worker-src 'self' blob:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://amrsamiredris.github.io; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",
