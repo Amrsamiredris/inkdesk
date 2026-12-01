@@ -1,0 +1,11 @@
+Required Notice: Copyright © 2026 Amr Samir Edris (https://github.com/Amrsamiredris/inkdesk)
+
+Inkdesk is licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE.md).
+Free to use, study, change and share for any noncommercial purpose.
+Selling it, or using it in a paid product or service, needs written permission from Amr Samir Edris.
+
+If you share or build on Inkdesk, keep this file and a visible credit, for example:
+  "Based on Inkdesk by Amr Samir Edris — https://github.com/Amrsamiredris/inkdesk"
+
+Third-party libraries in vendor/ keep their own licences (Apache-2.0, MIT, MPL-2.0, OFL-1.1, LGPL).
+See licenses.html and the LICENSE files inside vendor/.

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-FrN6bTo1AlPsuGlIYJIrG2dxHvtdL/csV4TPatvXzbg=' 'sha256-Qnu6QBh5ThdE9fb57KVofhMEAAR/1Z9HxMjVj6d492I='; worker-src 'self' blob:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://amrsamiredris.github.io; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-LiL4GodfLaoFcNXO3HJmOj3zQp05JM7g4iJllLrO/hk=' 'sha256-hBSZpImXWkHptOqgQjaH37yBTwQaA67x9YmCyPjRjVs='; worker-src 'self' blob:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com https://amrsamiredris.github.io; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Edit, sign, comment on and fill PDFs in your browser. Files never leave your device.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
-<script>window.INKDESK_TRACK="https://script.google.com/macros/s/AKfycbx8fWvtcVMmNUUbSDuC4tkJj6-bCeEsOdjByRtMTRT_pj53zoM7oP44UlIgcg8pu18-ew/exec";</script>
+<script>window.INKDESK_TRACK="https://script.google.com/macros/s/AKfycbx8fWvtcVMmNUUbSDuC4tkJj6-bCeEsOdjByRtMTRT_pj53zoM7oP44UlIgcg8pu18-ew/exec";window.INKDESK_SITES=["https://inkdesk-iota.vercel.app", "https://amrsamiredris.github.io"];window.INKDESK_CONTACT="amrsamiredris@gmail.com";try{var t=JSON.parse(localStorage.getItem("inkdesk.theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <title>Inkdesk PDF</title>
@@ -20,6 +20,7 @@
 /* Layout: Apple-style. Quiet grey canvas, white grouped surfaces, frosted toolbars, one tint (system blue).
    Colors follow the visitor's device: light by default, dark when the device is in dark mode. */
 :root{
+  --orb1:rgba(0,122,255,.30); --orb2:rgba(175,82,222,.22); --orb3:rgba(48,176,199,.24); --sheet:rgba(255,255,255,.75); --sheet-line:rgba(60,60,67,.12); --gridc:rgba(60,60,67,.10);
   --bg:#F5F5F7; --desk:#E8E8ED; --surface:#FFFFFF; --surface-2:#F5F5F7; --fill:rgba(118,118,128,.12); --fill-2:rgba(118,118,128,.08);
   --ink:#1D1D1F; --muted:#6E6E73; --faint:#86868B; --line:rgba(60,60,67,.16); --line-strong:rgba(60,60,67,.29);
   --accent:#0071E3; --accent-ink:#FFFFFF; --accent-soft:rgba(0,113,227,.10); --marker:#FFD60A; --danger:#E30000; --ok:#248A3D;
@@ -33,6 +34,7 @@
   --r:12px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --orb1:rgba(10,132,255,.34); --orb2:rgba(191,90,242,.26); --orb3:rgba(64,200,224,.20); --sheet:rgba(255,255,255,.05); --sheet-line:rgba(255,255,255,.10); --gridc:rgba(255,255,255,.07);
   --bg:#000000; --desk:#161618; --surface:#1C1C1E; --surface-2:#2C2C2E; --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.16);
   --ink:#F5F5F7; --muted:#A1A1A6; --faint:#6E6E73; --line:rgba(84,84,88,.42); --line-strong:rgba(84,84,88,.65);
   --accent:#0A84FF; --accent-ink:#FFFFFF; --accent-soft:rgba(10,132,255,.18); --marker:#FFD60A; --danger:#FF453A; --ok:#30D158;
@@ -41,6 +43,7 @@
   --shadow-sm:0 1px 2px rgba(0,0,0,.5); --shadow:0 6px 18px rgba(0,0,0,.5); --shadow-lg:0 24px 70px rgba(0,0,0,.7);
   --page-shadow:0 1px 3px rgba(0,0,0,.6),0 8px 26px rgba(0,0,0,.5); color-scheme:dark}}
 :root[data-theme="dark"]{
+  --orb1:rgba(10,132,255,.34); --orb2:rgba(191,90,242,.26); --orb3:rgba(64,200,224,.20); --sheet:rgba(255,255,255,.05); --sheet-line:rgba(255,255,255,.10); --gridc:rgba(255,255,255,.07);
   --bg:#000000; --desk:#161618; --surface:#1C1C1E; --surface-2:#2C2C2E; --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.16);
   --ink:#F5F5F7; --muted:#A1A1A6; --faint:#6E6E73; --line:rgba(84,84,88,.42); --line-strong:rgba(84,84,88,.65);
   --accent:#0A84FF; --accent-ink:#FFFFFF; --accent-soft:rgba(10,132,255,.18); --marker:#FFD60A; --danger:#FF453A; --ok:#30D158;
@@ -90,7 +93,38 @@ select{background-color:var(--surface);color:var(--ink)}
 input[type=text],input[type=email],input[type=search],input[type=number],select,textarea{border-radius:8px}
 
 /* ---------- Home ---------- */
-#home{min-height:100%}
+#home{min-height:100%;position:relative;isolation:isolate}
+.bgfx{position:absolute;inset:0 0 auto;height:min(1100px,100vh + 200px);overflow:hidden;pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.bgfx .orb{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.bgfx .o1{width:58vmax;height:58vmax;left:-14vmax;top:-22vmax;background:radial-gradient(circle,var(--orb1),transparent 68%);animation:drift1 26s ease-in-out infinite alternate}
+.bgfx .o2{width:50vmax;height:50vmax;right:-16vmax;top:-8vmax;background:radial-gradient(circle,var(--orb2),transparent 68%);animation:drift2 32s ease-in-out infinite alternate}
+.bgfx .o3{width:44vmax;height:44vmax;left:22vw;top:18vmax;background:radial-gradient(circle,var(--orb3),transparent 68%);animation:drift3 38s ease-in-out infinite alternate}
+.bgfx .grid{position:absolute;inset:0;background-image:radial-gradient(var(--gridc) 1px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 30%,#000,transparent);mask-image:radial-gradient(ellipse 70% 55% at 50% 30%,#000,transparent)}
+.bgfx .sheet{position:absolute;width:118px;height:152px;border-radius:6px;background:var(--sheet);box-shadow:0 10px 30px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:.5px solid var(--sheet-line);padding:16px 14px;display:grid;align-content:start;gap:7px;animation:float 18s ease-in-out infinite}
+.bgfx .sheet i{display:block;height:5px;border-radius:3px;background:var(--sheet-line)}
+.bgfx .sheet i:nth-child(2){width:80%}.bgfx .sheet i:nth-child(3){width:90%}.bgfx .sheet i:nth-child(4){width:55%}
+.bgfx .sheet b{display:block;margin-top:auto;height:2px;width:60%;background:var(--sheet-line);position:relative;top:46px}
+.bgfx .s1{left:7%;top:150px;--r:-9deg;animation-duration:19s}
+.bgfx .s2{right:8%;top:120px;--r:8deg;animation-duration:23s;animation-delay:-6s}
+.bgfx .s3{left:15%;top:520px;--r:6deg;animation-duration:21s;animation-delay:-11s;transform:scale(.8)}
+.bgfx .s4{right:14%;top:500px;--r:-5deg;animation-duration:25s;animation-delay:-3s}
+@keyframes drift1{to{transform:translate(18vmax,10vmax) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-14vmax,14vmax) scale(.92)}}
+@keyframes drift3{to{transform:translate(-10vmax,-12vmax) scale(1.15)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-22px) rotate(calc(var(--r) * -.6))}}
+.hero .appicon.lg .icon{stroke-dasharray:90;stroke-dashoffset:90;animation:sigdraw 1.8s .25s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes sigdraw{to{stroke-dashoffset:0}}
+.hero h1{background:linear-gradient(180deg,var(--ink) 30%,color-mix(in srgb,var(--ink) 78%,transparent));-webkit-background-clip:text;background-clip:text}
+.tool{background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px)}
+.themesw{display:inline-flex;background:var(--fill);border-radius:999px;padding:2px;gap:2px}
+.themesw button{border:0;background:transparent;width:30px;height:28px;border-radius:999px;display:grid;place-items:center;color:var(--muted)}
+.themesw button .icon{width:16px;height:16px}
+.themesw button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+:root:not([data-theme="light"]) .themesw button.on{background:#636366}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .themesw button.on{background:var(--surface)}}
+:root[data-theme="light"] .themesw button.on{background:var(--surface)}
+@media (max-width:640px){.bgfx .sheet{display:none}}
+@media (prefers-reduced-motion: reduce){.bgfx .orb,.bgfx .sheet{animation:none!important}.hero .appicon.lg .icon{stroke-dasharray:none;stroke-dashoffset:0;animation:none}}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--material);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--material)}
 .nav-in{max-width:1080px;margin:0 auto;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -128,7 +162,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tool.soon b,.tool.soon small{opacity:.6}
 .chip{font-size:11px;font-weight:600;border-radius:999px;padding:1px 7px;margin-left:6px;background:var(--fill);color:var(--muted);vertical-align:2px;letter-spacing:0}
 .foot a,.gcard .fine a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.foot a:hover{color:var(--ink)}
+.foot a:hover,.linkbtn:hover{color:var(--ink)}
+.linkbtn{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.ps{display:grid;gap:0;background:var(--fill-2);border-radius:14px;overflow:hidden}
+.ps .opt{border-top:.5px solid var(--line);background:transparent}
+.ps .opt:first-child{border-top:0}
+.ps .opt input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:13px;background:var(--fill);position:relative;cursor:pointer;transition:background-color .2s;margin:0}
+.ps .opt input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.ps .opt input[type=checkbox]:checked{background:var(--c-green)}
+.ps .opt input[type=checkbox]:checked::after{transform:translateX(18px)}
+.ps .opt input[type=checkbox]:disabled{opacity:.5;cursor:default}
+.pstat{font-size:12px;color:var(--muted)}
+.pconfirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
 .foot{max-width:1080px;margin:0 auto;padding-block:22px 40px;border-top:.5px solid var(--line);color:var(--faint);font-size:12px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;letter-spacing:-.005em}
 .dropveil{position:fixed;inset:0;z-index:70;background:color-mix(in srgb,var(--accent) 14%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;pointer-events:none}
 .dropveil div{background:var(--surface);color:var(--accent);font-weight:600;font-size:19px;padding:22px 34px;border-radius:20px;box-shadow:var(--shadow-lg);border:2px dashed var(--accent)}
@@ -407,6 +453,9 @@ input[type=checkbox].switch,.dlpop input[type=checkbox],#sigModal input[type=che
     <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/></symbol>
     <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
     <symbol id="i-delpage" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
     <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
@@ -424,9 +473,14 @@ input[type=checkbox].switch,.dlpop input[type=checkbox],#sigModal input[type=che
 <section id="home">
   <header class="nav"><div class="nav-in gut">
     <div class="brand"><span class="appicon sm"><svg class="icon" aria-hidden="true"><use href="#i-sign"/></svg></span>Inkdesk</div>
-    <nav class="nav-links" aria-label="Site"><a href="#tools">Tools</a><button class="btn primary" type="button" id="navOpen">Open PDF</button></nav>
+    <nav class="nav-links" aria-label="Site"><span class="themesw" role="radiogroup" aria-label="Appearance" data-themesw></span><a href="#tools">Tools</a><button class="btn primary" type="button" id="navOpen">Open PDF</button></nav>
   </div></header>
 
+  <div class="bgfx" aria-hidden="true">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid"></span>
+    <span class="sheet s1"><i></i><i></i><i></i><i></i><b></b></span><span class="sheet s2"><i></i><i></i><i></i><i></i><b></b></span>
+    <span class="sheet s3"><i></i><i></i><i></i><i></i></span><span class="sheet s4"><i></i><i></i><i></i><i></i><b></b></span>
+  </div>
   <div class="hero gut">
     <span class="appicon lg"><svg class="icon" aria-hidden="true"><use href="#i-sign"/></svg></span>
     <h1>Edit any PDF. <span>Right in your browser.</span></h1>
@@ -444,7 +498,7 @@ input[type=checkbox].switch,.dlpop input[type=checkbox],#sigModal input[type=che
 
   <footer class="foot gut">
     <span>Inkdesk runs on open-source pdf.js and pdf-lib.</span>
-    <span id="legalLinks" hidden><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="licenses.html">Open-source licenses</a></span>
+    <span class="footlinks"><span id="legalLinks" hidden><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="licenses.html">Licenses</a> · </span><button type="button" class="linkbtn" id="privBtn">Privacy settings</button> · <a href="https://github.com/Amrsamiredris/inkdesk" target="_blank" rel="noopener">Source code on GitHub</a></span>
     <span>Made by Amr Samir Edris.</span>
   </footer>
   <div class="dropveil" id="dropVeil" hidden><div>Drop to open your PDF</div></div>
@@ -468,6 +522,7 @@ input[type=checkbox].switch,.dlpop input[type=checkbox],#sigModal input[type=che
     </div>
     <button class="iconbtn" id="btnFind" title="Find (Ctrl+F)" aria-label="Find in document"><svg class="icon"><use href="#i-search"/></svg></button>
     <button class="iconbtn" id="btnCmts" title="Comments" aria-label="Show comments"><svg class="icon"><use href="#i-comment"/></svg></button>
+    <span class="themesw hide-sm" role="radiogroup" aria-label="Appearance" data-themesw></span>
     <button class="iconbtn hide-sm" id="btnKeys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg class="icon"><use href="#i-keys"/></svg></button>
     <button class="btn primary" id="btnSave" aria-haspopup="dialog"><svg class="icon"><use href="#i-down"/></svg><span>Download</span></button>
   </div>
@@ -578,6 +633,18 @@ input[type=checkbox].switch,.dlpop input[type=checkbox],#sigModal input[type=che
   </div>
 </div>
 
+<div class="modal" id="privModal" hidden>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="privTitle" style="width:min(560px,100%)">
+    <div class="mrow"><h2 id="privTitle">Privacy settings</h2><button class="iconbtn" id="privClose" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <p style="margin:0;color:var(--muted);font-size:15px">Inkdesk uses <b style="color:var(--ink)">no cookies</b>, no ads and no analytics. Your PDFs never leave this device. Here’s everything else, and how to control it.</p>
+    <div class="ps" id="privList"></div>
+    <div class="mrow" style="justify-content:space-between">
+      <a class="btn ghost" href="privacy.html" target="_blank" rel="noopener" style="text-decoration:none">Read the Privacy Policy</a>
+      <span class="pconfirm" id="privClearWrap"></span>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="keysModal" hidden>
   <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="keysTitle" style="width:min(720px,100%)">
     <div class="mrow"><h2 id="keysTitle">Keyboard shortcuts</h2><button class="iconbtn" id="keysClose" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button></div>
@@ -596,14 +663,15 @@ input[type=checkbox].switch,.dlpop input[type=checkbox],#sigModal input[type=che
       <label for="gName"><span>Name</span><input id="gName" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your name"></label>
       <label for="gEmail"><span>Email</span><input id="gEmail" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required maxlength="160" placeholder="you@example.com"></label>
     </div>
+    <label class="hp" aria-hidden="true">Website<input id="gSite" name="website" type="text" tabindex="-1" autocomplete="off"></label>
     <span class="err" id="gErr" role="alert"></span>
     <button class="btn primary" type="submit">Start using Inkdesk</button>
-    <span class="fine">By continuing, you agree your name and email are kept only to see who uses Inkdesk. They’re never shared or used for newsletters, and you can ask for them to be deleted at any time. See the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</span>
+    <span class="fine">By continuing, you agree that your name and email are kept to see who uses Inkdesk, and that you’ll get one welcome email. They’re never shared, sold or used for newsletters, and you can ask for them to be deleted at any time. See the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</span>
   </form>
   <div class="gcard" id="gateThanks" hidden>
     <span class="appicon lg" style="width:64px;height:64px;border-radius:15px;background:linear-gradient(180deg,#4CD964,#28A745)"><svg class="icon" style="width:34px;height:34px" aria-hidden="true"><use href="#i-check"/></svg></span>
     <h1 id="gThanksH">Thank you.</h1>
-    <p>Inkdesk is free forever. Every tool works on your device, so your files stay private.</p>
+    <p id="gThanksP">Inkdesk is free forever. Every tool works on your device, so your files stay private.</p>
     <button class="btn primary" type="button" id="gGo">Open the tools</button>
   </div>
 </div>
@@ -1554,7 +1622,7 @@ async function makeSig() {
 }
 $('#sigOk').onclick = async () => {
   const url = await makeSig(); if (!url) return;
-  if ($('#sigKeep').checked) { const list = store.get('sigs', []); if (!list.includes(url)) { list.unshift(url); store.set('sigs', list.slice(0, 6)); } }
+  if ($('#sigKeep').checked && !store.get('nosigsave', false)) { const list = store.get('sigs', []); if (!list.includes(url)) { list.unshift(url); store.set('sigs', list.slice(0, 6)); } }
   closeSig(); SIG.strokes = []; redrawPad();
   await addImageObj(url, { sig: true });
 };
@@ -2485,13 +2553,23 @@ function showToolResult(r) {
   btn.focus();
 }
 
-/* ---------------- welcome gate (only on the public site) ---------------- */
-const GATE = { url: window.INKDESK_TRACK || '' };
-function logVisit(kind, who) {
-  if (!GATE.url) return;
-  const body = JSON.stringify({ kind, name: who.name, email: who.email, ua: deviceSummary(), ref: refSummary() });
-  try { fetch(GATE.url, { method: 'POST', mode: 'cors', body, keepalive: true }).catch(() => {}); } catch {}
+/* ---------------- welcome gate & registrations (only on the official site) ---------------- */
+const GATE = { url: window.INKDESK_TRACK || '', sites: window.INKDESK_SITES || [], shownAt: 0 };
+const CONSENT = 'v2 2026-12-01: register + one welcome email';
+const gateOn = () => !!GATE.url && GATE.sites.includes(location.origin);
+const gpc = () => { try { return navigator.globalPrivacyControl === true; } catch { return false; } };
+async function sendReg(payload) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
+  try { const r = await fetch(GATE.url, { method: 'POST', mode: 'cors', body: JSON.stringify(payload), keepalive: true, signal: ctl.signal }); const j = await r.json().catch(() => ({})); return j && j.ok !== undefined ? j : { ok: r.ok }; }
+  finally { clearTimeout(t); }
 }
+async function logVisit(kind, who, extra = {}) {
+  if (!gateOn()) return null;
+  const payload = { kind, name: who.name, email: who.email, ua: deviceSummary(), ref: refSummary(), site: location.origin, consent: who.consent || CONSENT, ...extra };
+  try { const r = await sendReg(payload); if (r && r.ok === false && r.error !== 'email') throw new Error('rejected'); return r; }
+  catch { if (kind === 'signup') store.set('pending', payload); return null; }   // retried on the next visit
+}
+async function flushPending() { const p = store.get('pending', null); if (!p || !gateOn()) return; try { const r = await sendReg(p); if (r && r.ok) try { localStorage.removeItem('inkdesk.pending'); } catch {} } catch {} }
 // Only coarse device and source info is sent: no full user-agent string, no full referring URL.
 function deviceSummary() {
   const u = navigator.userAgent;
@@ -2502,31 +2580,79 @@ function deviceSummary() {
 }
 function refSummary() { try { return document.referrer ? new URL(document.referrer).hostname : ''; } catch { return ''; } }
 function initGate() {
-  if (!GATE.url) return;
+  if (!gateOn()) return;
   $('#legalLinks').hidden = false;
   const me = store.get('visitor', null);
   if (me && me.email) {
+    flushPending();
     let pinged = false; try { pinged = sessionStorage.getItem('inkdesk.pinged') === '1'; sessionStorage.setItem('inkdesk.pinged', '1'); } catch {}
-    if (!pinged) logVisit('visit', me);
+    if (!pinged && !store.get('nocount', false) && !gpc()) logVisit('visit', me);
     return;
   }
-  $('#gate').hidden = false; setTimeout(() => $('#gName').focus(), 50);
-  $('#gateForm').addEventListener('submit', e => {
+  $('#gate').hidden = false; GATE.shownAt = performance.now(); setTimeout(() => $('#gName').focus(), 50);
+  $('#gateForm').addEventListener('submit', async e => {
     e.preventDefault();
     const name = $('#gName').value.trim(), email = $('#gEmail').value.trim().toLowerCase();
-    if (!name) { $('#gErr').textContent = 'Add your name so Amr knows who you are.'; $('#gName').focus(); return; }
+    if (!name) { $('#gErr').textContent = 'Add your name to continue.'; $('#gName').focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('#gErr').textContent = 'That email doesn\'t look right. Check it and try again.'; $('#gEmail').focus(); return; }
-    const who = { name, email };
+    const who = { name, email, consent: CONSENT, at: new Date().toISOString() };
     store.set('visitor', who); try { sessionStorage.setItem('inkdesk.pinged', '1'); } catch {}
-    logVisit('signup', who);
     $('#gThanksH').textContent = `Thank you, ${name.split(/\s+/)[0]}.`;
+    $('#gThanksP').textContent = `A welcome email is on its way to ${email}. Inkdesk is free forever, and every tool works on your device, so your files stay private.`;
     $('#gateForm').hidden = true; $('#gateThanks').hidden = false; $('#gGo').focus();
+    logVisit('signup', who, { hp: $('#gSite').value, t: Math.round(performance.now() - GATE.shownAt) });
   });
   $('#gGo').onclick = () => { $('#gate').hidden = true; };
 }
 
+/* ---------------- privacy settings ---------------- */
+function openPrivacy() {
+  const list = $('#privList'); list.innerHTML = '';
+  const me = store.get('visitor', null), sigs = store.get('sigs', []);
+  const row = (title, desc, ctl) => list.append(h('div', { class: 'opt' }, h('div', {}, h('b', {}, title), h('small', {}, desc)), ctl || ''));
+  const sw = (on, label, cb) => { const i = h('input', { type: 'checkbox', 'aria-label': label }); i.checked = on; i.addEventListener('change', () => cb(i.checked)); return i; };
+  row('Cookies', 'None. Inkdesk never sets cookies, so there’s nothing to accept or reject.', h('span', { class: 'pstat' }, 'None used'));
+  row('Your PDFs', 'Processed only in this browser’s memory. Never uploaded, never stored.', h('span', { class: 'pstat' }, 'On device'));
+  if (gateOn()) {
+    const contact = window.INKDESK_CONTACT || '';
+    const copyBtn = contact ? h('button', { class: 'btn', type: 'button', onclick: async () => { try { await navigator.clipboard.writeText(contact); toast('Email address copied'); } catch { toast(contact); } } }, 'Copy address') : null;
+    row('Your registration', me && me.email ? `${me.name} · ${me.email}. Kept in a private Google Sheet. To delete it, reply DELETE to the welcome email or write to ${contact || 'the address in the Privacy Policy'}.` : 'You haven’t registered on this device.', me && me.email ? copyBtn : null);
+    const noc = store.get('nocount', false);
+    const s1 = sw(!noc && !gpc(), 'Count my visits', on => store.set('nocount', !on)); if (gpc()) s1.disabled = true;
+    row('Count my visits', gpc() ? 'Off, because your browser sends a Global Privacy Control signal.' : 'Adds +1 to your visit count once per session. Nothing else about your visits is recorded.', s1);
+  }
+  row('Remember signatures', `${sigs.length} saved on this device. Turn off to stop saving new ones.`, sw(!store.get('nosigsave', false), 'Remember signatures', on => { store.set('nosigsave', !on); $('#sigKeep').checked = on; }));
+  $('#privClearWrap').innerHTML = ''; $('#privClearWrap').append(h('button', { class: 'btn', type: 'button', onclick: askClear }, 'Clear Inkdesk data on this device'));
+  $('#privModal').hidden = false;
+}
+function askClear() {
+  const w = $('#privClearWrap'); w.innerHTML = '';
+  w.append(h('span', {}, 'Remove saved signatures, settings and your registration from this device?'),
+    h('button', { class: 'btn', type: 'button', onclick: openPrivacy }, 'Cancel'),
+    h('button', { class: 'btn primary', type: 'button', onclick: () => { try { Object.keys(localStorage).filter(k => k.startsWith('inkdesk.')).forEach(k => localStorage.removeItem(k)); Object.keys(sessionStorage).filter(k => k.startsWith('inkdesk.')).forEach(k => sessionStorage.removeItem(k)); } catch {} $('#privModal').hidden = true; toast('Cleared. You’ll be asked to register again next time.'); } }, 'Clear data'));
+}
+$('#privBtn').onclick = openPrivacy;
+$('#privClose').onclick = () => $('#privModal').hidden = true;
+$('#privModal').addEventListener('pointerdown', e => { if (e.target.id === 'privModal') $('#privModal').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#privModal').hidden) $('#privModal').hidden = true; });
+
+/* ---------------- appearance: Auto (device) / Light / Dark ---------------- */
+const THEMES = [['light', 'i-sun', 'Light'], ['auto', 'i-auto', 'Auto (match this device)'], ['dark', 'i-moon', 'Dark']];
+function applyTheme(t) {
+  const root = document.documentElement;
+  if (t === 'light' || t === 'dark') root.dataset.theme = t; else delete root.dataset.theme;
+  const dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', dark ? '#000000' : '#F5F5F7'));
+  document.querySelectorAll('[data-themesw] button').forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+}
+function initTheme() {
+  document.querySelectorAll('[data-themesw]').forEach(sw => { sw.innerHTML = ''; for (const [t, icon, label] of THEMES) sw.append(h('button', { type: 'button', role: 'radio', 'data-t': t, title: label, 'aria-label': label, onclick: () => { store.set('theme', t); applyTheme(t); } }, ico(icon))); });
+  applyTheme(store.get('theme', 'auto'));
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(store.get('theme', 'auto'))); } catch {}
+}
+
 /* ---------------- boot ---------------- */
-buildHome(); buildRail(); renderProps(); initGate();
+initTheme(); buildHome(); buildRail(); renderProps(); initGate();
 // opening a file dropped anywhere on the editor
 document.addEventListener('dragover', e => { if (!$('#editor').hidden) e.preventDefault(); });
 document.addEventListener('drop', e => { if ($('#editor').hidden) return; e.preventDefault(); const f = e.dataTransfer.files[0]; if (f && /pdf/i.test(f.type + f.name)) openFile(f, S.tool); });

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the hosted Inkdesk site from the app source.
 
-Usage: python3 build.py path/to/app.html [path/to/node_modules]
+Usage: python3 build.py src/app.html [path/to/node_modules] [path/to/libreoffice-wasm/assets]
 
 - Rewrites CDN script/font URLs to self-hosted copies in vendor/ (no third-party requests from visitors).
 - Adds the document shell, theme metas, visitor-log URL and a Content-Security-Policy.
@@ -12,6 +12,8 @@ import base64, hashlib, json, pathlib, re, shutil, sys
 ROOT = pathlib.Path(__file__).parent
 SRC = pathlib.Path(sys.argv[1])
 NM = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None
+# Registrations (Google Apps Script web app). Forks: set your own URL and sites, or leave TRACK_URL empty to turn the sign-up screen off.
+SITES = ["https://inkdesk-iota.vercel.app", "https://amrsamiredris.github.io"]
 TRACK_URL = "https://script.google.com/macros/s/AKfycbx8fWvtcVMmNUUbSDuC4tkJj6-bCeEsOdjByRtMTRT_pj53zoM7oP44UlIgcg8pu18-ew/exec"
 
 app = SRC.read_text()
@@ -82,7 +84,9 @@ if NM:
         "It is used unmodified.\n")
 
 # 2. Content-Security-Policy with hashes of the inline scripts
-track_js = f'window.INKDESK_TRACK={json.dumps(TRACK_URL)};'
+_addr = re.search(r'<span class="addr">([^<]+)</span>', (ROOT / 'privacy.html').read_text())
+CONTACT = _addr.group(1) if _addr else ''
+track_js = f'window.INKDESK_TRACK={json.dumps(TRACK_URL)};window.INKDESK_SITES={json.dumps(SITES)};window.INKDESK_CONTACT={json.dumps(CONTACT)};try{{var t=JSON.parse(localStorage.getItem("inkdesk.theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}'
 inline = [track_js] + re.findall(r'<script type="module">([\s\S]*?)</script>', app)
 hashes = ' '.join("'sha256-%s'" % base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() for x in inline)
 csp = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval' " + hashes + "; worker-src 'self' blob:; "
