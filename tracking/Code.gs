@@ -22,8 +22,8 @@ const KEEP_QUOTA_FOR_OWNER = 10;  // emails always kept back for owner alerts
 // Sender: welcome emails go out "from" this address. It must be listed under
 // Gmail > Settings > Accounts > "Send mail as" in the Google account that runs this script.
 // If it isn't, the email still goes out from the account's own address (nothing breaks).
-const FROM_ADDRESS = 'dev@amrsamir.me';
-const FROM_NAME = 'Amr from Inkdesk';
+const FROM_ADDRESS = 'inkdesk@amrsamir.me';
+const FROM_NAME = 'Inkdesk';
 // Who gets a "new user" alert (any number of addresses).
 const NOTIFY = ['amrsamiredris@gmail.com', 'me.amrsamir@gmail.com'];
 const ASSETS = SITE_URL + '/email/';   // icons and product image used in the email
