@@ -198,11 +198,16 @@ function doPost(e) {
       if (!tooFast && MailApp.getRemainingDailyQuota() > 0) {
         try {
           const url = sh.getParent().getUrl();
-          MailApp.sendEmail({ to: NOTIFY.join(','), subject: 'New Inkdesk user: ' + (name || email), name: 'Inkdesk alerts',
-            htmlBody: alertHtml_(name, email, welcome, d, url, sh.getLastRow() - 1),
-            body: (name || 'Someone') + ' (' + email + ') registered on Inkdesk.\nWelcome email: ' + welcome +
-                  '\nDevice: ' + clean_(d.ua, 120) + '\nCame from: ' + (clean_(d.ref, 120) || 'direct link') + '\n\nAll users: ' + url });
-        } catch (err) {}
+          const n = sh.getLastRow() - 1;
+          NOTIFY.forEach(to => {   // one email per address, so each inbox gets its own copy
+            try {
+              MailApp.sendEmail({ to: to, subject: 'New Inkdesk user #' + n + ': ' + (name || email), name: 'Inkdesk alerts',
+                htmlBody: alertHtml_(name, email, welcome, d, url, n),
+                body: (name || 'Someone') + ' (' + email + ') registered on Inkdesk.\nWelcome email: ' + welcome +
+                      '\nDevice: ' + clean_(d.ua, 120) + '\nCame from: ' + (clean_(d.ref, 120) || 'direct link') + '\n\nAll users: ' + url });
+            } catch (e) { console.error('Alert to ' + to + ' failed: ' + e); }
+          });
+        } catch (err) { console.error('Alert failed: ' + err); }
       }
       return out_({ ok: true, isNew: true, welcome: welcome.indexOf('sent ') === 0 });
     }
