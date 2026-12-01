@@ -27,10 +27,12 @@ const FROM_NAME = 'Amr from Inkdesk';
 // Who gets a "new user" alert (any number of addresses).
 const NOTIFY = ['amrsamiredris@gmail.com', 'me.amrsamir@gmail.com'];
 const ASSETS = SITE_URL + '/email/';   // icons and product image used in the email
+// Optional: the ID of an existing sign-up sheet to keep using (from its URL). Leave '' to create a new one.
+const EXISTING_SHEET_ID = '';
 
 function getSheet_() {
   const props = PropertiesService.getScriptProperties();
-  const id = props.getProperty('SHEET_ID');
+  const id = props.getProperty('SHEET_ID') || EXISTING_SHEET_ID;
   let ss = null;
   if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
   if (!ss) {
@@ -54,6 +56,8 @@ function setup() {
   const sh = getSheet_();
   Logger.log('Visitor sheet: ' + sh.getParent().getUrl());
   Logger.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
+  Logger.log('Send-as addresses on this account: ' + (GmailApp.getAliases().join(', ') || 'none') +
+             ' — welcome emails will come from ' + (fromOptions_().from || Session.getEffectiveUser().getEmail()));
 }
 
 // Stops a visitor's text from being treated as a spreadsheet formula.
