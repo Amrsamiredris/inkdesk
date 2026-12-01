@@ -2433,7 +2433,7 @@ async function fetchGz(name, prog, label) {
 function loStart(prog) {
   if (LO.ready) return LO.ready;
   LO.ready = (async () => {
-    if (!window.crossOriginIsolated || typeof SharedArrayBuffer === 'undefined') throw new Error('Office conversion needs the main site. Open inkdesk-iota.vercel.app and try again.');
+    if (!window.crossOriginIsolated || typeof SharedArrayBuffer === 'undefined') throw new Error('Office conversion needs the main site. Open inkdeskpdf.vercel.app and try again.');
     if (typeof DecompressionStream === 'undefined') throw new Error('This browser is too old for Office conversion. Update it and try again.');
     const abs = n => new URL(LO_BASE + n, document.baseURI).href;
     prog('Downloading the Office converter (first time only)…');

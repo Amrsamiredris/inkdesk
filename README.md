@@ -8,7 +8,7 @@
 Free, no watermark, no upload — your files never leave your device.</p>
 
 <p align="center">
-  <a href="https://inkdesk-iota.vercel.app"><b>Open Inkdesk →</b></a> ·
+  <a href="https://inkdeskpdf.vercel.app"><b>Open Inkdesk →</b></a> ·
   <a href="https://amrsamiredris.github.io/inkdesk/">Backup mirror</a> ·
   <a href="#fork-it-and-build-on-it">Fork it</a> ·
   <a href="LICENSE.md">Licence</a>

@@ -14,8 +14,8 @@
  */
 const SHEET_NAME = 'Visitors';
 const HEADERS = ['Email', 'Name', 'First visit', 'Last visit', 'Visits', 'Device', 'Came from', 'Site', 'Consent', 'Welcome email'];
-const SITE_URL = 'https://inkdesk-iota.vercel.app';
-const ALLOWED_SITES = ['https://inkdesk-iota.vercel.app', 'https://amrsamiredris.github.io'];
+const SITE_URL = 'https://inkdeskpdf.vercel.app';
+const ALLOWED_SITES = ['https://inkdeskpdf.vercel.app', 'https://inkdesk-iota.vercel.app', 'https://amrsamiredris.github.io'];
 const MAX_NEW_PER_HOUR = 40;      // registrations accepted per hour before welcome emails pause
 const KEEP_QUOTA_FOR_OWNER = 10;  // emails always kept back for owner alerts
 
